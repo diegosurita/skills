@@ -16,17 +16,27 @@ Orchestrate the implementation. Do not implement a task and do not review the di
 
 ## Spec name
 
-The user names the spec. That name is the directory `.docs/specs/<feature-name>/`. If the message does not name it, ask for the name and wait. Do not infer it from open files or git status.
+The user names the spec. If the message does not name it, ask for the name and wait. Do not infer it from open files or git status.
 
-If that directory does not exist, say so and stop. If the name is not an exact directory and more than one directory matches, ask which one.
+`resolve-spec.sh` is the file beside this `SKILL.md`. Run it from the project root, the directory that contains `.docs`. Change only the last argument, which is the spec name the user wrote. Do not look for another copy under the project.
+
+```bash
+sh "<directory-of-this-SKILL.md>/resolve-spec.sh" -- "<name>"
+```
+
+Read the exit code before using stdout.
+
+- Exit `0`: that single printed path is the spec directory for every later read and for the review prompt.
+- Exit `1` or `2`: report the error and stop.
+- Exit `3`: ask which printed path to use, then use only that path.
 
 ## Read the artifacts
 
-Read these before the first task:
+Read these before the first task. `<spec-dir>` is the resolved spec directory:
 
-- `.docs/specs/<feature-name>/spec.md`
-- `.docs/specs/<feature-name>/plan.md`
-- `.docs/specs/<feature-name>/tasks.md`
+- `<spec-dir>/spec.md`
+- `<spec-dir>/plan.md`
+- `<spec-dir>/tasks.md`
 - Every feature document cited by `spec.md`
 - Every ADR linked from `plan.md`
 
@@ -55,11 +65,15 @@ The subagent reads and edits the code at the paths the assignment names, and fol
 
 Start the next task only after that return. If the check failed, launch a new subagent for the same task with that same assignment plus the failure. Do not add the plan. Do not resume the subagent that failed.
 
+Print the task status after each of those returns.
+
 ## Review
 
-After the last task, launch a new subagent. Do not resume an implementation subagent. The prompt tells it to follow the `review` skill and read its `SKILL.md`, and names the spec directory `.docs/specs/<feature-name>/`. It does not edit code. It returns the verdict, the findings, and the tests.
+After the last task, launch a new subagent. Do not resume an implementation subagent. The prompt tells it to follow the `review` skill and read its `SKILL.md`, and names the resolved spec directory. It does not edit code. It returns the verdict, the findings, and the tests.
 
 A positive result is **Approve** or **Approve with comments**. **Request changes** is not positive. Non-blocking notes do not start another implementation.
+
+Print the task status after the review subagent returns.
 
 ## Adjust
 
@@ -68,6 +82,14 @@ When the verdict is **Request changes**, launch one new subagent per blocking fi
 Then launch a new review subagent the same way. Repeat until the verdict is positive.
 
 If a new review returns a blocking finding that the previous adjustment already claimed to fix, stop and report that finding to the user.
+
+Print the task status after each adjustment subagent and after each review subagent.
+
+## Task status
+
+After every subagent returns, re-read `tasks.md` and print every task in file order. This includes each task subagent, a retry after a failed check, the review subagent, and each adjustment subagent. The subagent does not receive the rest of the task list. Do not write this print back into `tasks.md`.
+
+Print two columns, Task and Status. Task is the id and the text, with the checkbox omitted. Status is `done` when the checkbox is `[x]`. Status is `failed` when this return is a task attempt whose check did not pass. Status is `pending` for every other open task. A review return and an adjustment return never set `failed`.
 
 ## Report
 

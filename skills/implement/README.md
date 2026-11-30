@@ -4,11 +4,11 @@ Implement a named spec one task at a time, then review until the verdict is posi
 
 ## Purpose
 
-Run each unchecked task in `.docs/specs/<feature-name>/tasks.md` with test-driven development, in its own subagent, then review the change and adjust blocking findings until the review approves it.
+Run each unchecked task in `.docs/specs/NNNN-<feature-name>/tasks.md` with test-driven development, in its own subagent, then review the change and adjust blocking findings until the review approves it.
 
 ## How to use
 
-Ask the agent to implement a spec and name the spec directory. The agent does not commit unless you ask.
+Ask the agent to implement a spec. Name the kebab slug or the full directory name. The agent does not commit unless you ask.
 
 ## Install
 
