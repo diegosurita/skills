@@ -19,28 +19,30 @@ The confirmed plan in the conversation is the only source of scope. Read that pl
 
 Carry into the artifacts only what that plan decided. When a mandatory section cannot be filled from the plan or the repo, ask before writing `tasks.md`.
 
-## Project guides
-
-Before writing the artifacts, look the root of the repository for `STYLEGUIDE.md` and `CONTRIBUTING.md`. Read each file that exists. When both exist, apply both. When neither exists, continue from the plan and the repository.
-
-Those files are project rules, not scope. Use their content while writing the artifacts:
-
-- `plan.md` records the language, structure, tests, and boundaries those files already set. A plan decision that departs from one of them uses the departure fields and names the rule.
-- `tasks.md` uses the paths, checks, and commands those files document. When they name a test, lint, or formatting command, use that command.
-- `spec.md` and the feature document stay free of implementation detail. Carry a rule from those files into them only when it changes observable behavior the plan already includes.
-
 ## Where the files go
 
 One directory per planned change. `<feature-name>` is the plan title in kebab-case.
 
 ```
-.docs/specs/<feature-name>/
+.docs/specs/NNNN-<feature-name>/
   spec.md
   plan.md
   tasks.md
 ```
 
-When the same change is specified again, edit these files. Keep a single directory for that change.
+`NNNN` is the next number in `.docs/specs/`. Example: `.docs/specs/0001-register-user/`.
+
+Every directory this skill creates under `.docs/specs/` starts with that numeric prefix.
+
+Before creating a directory, list `.docs/specs/`. If you cannot list it, ask. Do not guess a number. Create a missing directory and start at `0001`.
+
+A directory matches `<feature-name>` when the kebab slug matches exactly. Strip one leading `<digits>-` before comparing. An unnumbered directory matches on its whole name. `register-user` does not match `0001-register-user-extra`.
+
+Do this match check before writing a feature document, an ADR, or any file under `.docs/specs/`.
+
+One or more matches: tell the user those paths, say specify wrote and edited nothing, and stop. Do not offer to update those files.
+
+No match: create `.docs/specs/NNNN-<feature-name>/`. The next number is one greater than the highest numeric prefix in `.docs/specs/`, compared as an integer (`0009` is 9, `0010` is 10). Directories that do not start with digits do not count. `.docs/specs/`, `.docs/feature/`, and `.docs/ADR/` do not share a counter. Do not copy a number from `.docs/feature/` or `.docs/ADR/`. Write the number with at least four digits. Past `9999`, write the full integer (`10000-…`). A deleted number stays a gap.
 
 Write in this order:
 
@@ -54,7 +56,7 @@ Copy the template named below and replace every placeholder. Drop a conditional 
 
 When you cannot tell whether a caller-visible outcome changes, ask before writing `tasks.md`.
 
-When the plan covers more than one isolated feature, write one feature document per feature whose outcome changes. The directory name stays the plan title, and `spec.md` cites every feature document.
+When the plan covers more than one isolated feature, write one feature document per feature whose outcome changes. The directory name stays `NNNN-` plus the plan title, and `spec.md` cites every feature document.
 
 ## Feature document
 
@@ -70,7 +72,7 @@ Follow the `manage-adr` skill for a decision that is hard to reverse: stack, mod
 
 ## spec.md
 
-Copy `spec-template.md` from this skill to `.docs/specs/<feature-name>/spec.md`.
+Copy `spec-template.md` from this skill to `.docs/specs/NNNN-<feature-name>/spec.md`.
 
 This file is the behavior contract:
 
@@ -88,7 +90,7 @@ Keep frameworks, libraries, module paths, and transport details out of this file
 
 ## plan.md
 
-Copy `plan-template.md` from this skill to `.docs/specs/<feature-name>/plan.md`.
+Copy `plan-template.md` from this skill to `.docs/specs/NNNN-<feature-name>/plan.md`.
 
 Read the repository before filling technical context and structure. Record the language, storage, tests, and environment this change uses, and the paths and boundaries that repository already uses.
 
@@ -100,7 +102,7 @@ Use the data model, interface contract, migration, and risks sections only for w
 
 ## tasks.md
 
-Copy `tasks-template.md` from this skill to `.docs/specs/<feature-name>/tasks.md`.
+Copy `tasks-template.md` from this skill to `.docs/specs/NNNN-<feature-name>/tasks.md`.
 
 Each task is a checkbox:
 
@@ -127,7 +129,6 @@ Edit the artifacts until all of these hold:
 - The feature document and `spec.md` stay free of implementation detail.
 - A decision snippet stays in that decision.
 - `plan.md` matches the repository's structure, and the tasks use those paths.
-- Rules in `STYLEGUIDE.md` and `CONTRIBUTING.md`, when those files exist, show up in `plan.md` and `tasks.md`.
 - Any question that would change the spec, the approach, or the task list is answered.
 
 Stop after the artifacts. Implement, migrate, or commit only when the user asks.

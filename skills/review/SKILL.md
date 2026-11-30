@@ -38,7 +38,7 @@ When the prompt names a spec directory, read it. Otherwise read the feature docu
 
 When the user names a focus, lead with it, and still report blocking defects outside it.
 
-Pass the coding-standards documents the project already points to. Include `AGENTS.md` and `CONTRIBUTING.md` when they exist, and any standards file the user names. Do not search the whole tree. When the project documents no coding standard, say so in the Defects prompt. That part then uses this skill's bar only.
+Pass the coding-standards documents the project already points to. Include `AGENTS.md` when it exists, and any standards file the user names. Do not search the whole tree. When the project documents no coding standard, say so in the Defects prompt. That part then uses this skill's bar only.
 
 ## Two parts
 
