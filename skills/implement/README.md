@@ -4,7 +4,7 @@ Implement a named spec one task at a time, then review until the verdict is posi
 
 ## Purpose
 
-Run each unchecked task in `.docs/specs/NNNN-<feature-name>/tasks.md` with test-driven development, in its own subagent, then review the change and adjust blocking findings until the review approves it.
+Run each unchecked task in `.docs/specs/NNNN-<feature-name>/tasks.md` in its own subagent that follows the `tdd` skill, then review the change and adjust blocking findings until the review approves it.
 
 ## How to use
 
@@ -12,8 +12,8 @@ Invoke `/implement` and name the kebab slug or the full directory name. The agen
 
 ## Install
 
-`implement` follows `review`. Install both:
+`implement` follows `tdd` and `review`. Install all three:
 
 ```bash
-npx skills add diegosurita/skills --skill implement --skill review
+npx skills add diegosurita/skills --skill implement --skill tdd --skill review
 ```

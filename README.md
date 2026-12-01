@@ -25,12 +25,12 @@ npx skills add diegosurita/skills --skill '*' -g
 The CLI installs only the skills named on the command. When a skill depends on another skill, install that skill too, or install the whole repository.
 
 - `specify` also needs `feature-document` and `manage-adr`
-- `implement` also needs `review`
+- `implement` also needs `tdd` and `review`
 - `feature-document`, `manage-adr`, and `review` stand alone
 
 ```bash
 npx skills add diegosurita/skills --skill specify --skill feature-document --skill manage-adr
-npx skills add diegosurita/skills --skill implement --skill review
+npx skills add diegosurita/skills --skill implement --skill tdd --skill review
 ```
 
 From the project that installed them, update with:

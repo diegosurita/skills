@@ -53,13 +53,13 @@ A subagent does not inherit this conversation, so the prompt is the whole assign
 - The story's independent test and the scenarios it names, quoted, only when the task line does not already state the behavior the check must prove. Include no other story.
 - The interface operation, data-model fields, migration step, boundary, or decision this task implements, quoted from `plan.md`, only when the task would be wrong without it. Leave out the rest of the plan, and any ADR that does not constrain this task.
 
-The assignment tells the subagent to implement only that task, with test-driven development:
+The assignment tells the subagent to implement only that task, to follow the `tdd` skill, and to read its `SKILL.md` before writing a test. The assignment also states how that skill applies here:
 
-1. **Red.** Add or extend a failing test for the task's check. Run the command in the assignment and confirm it fails for the reason the task describes.
-2. **Green.** Write only that task's production change. Rerun the same check and confirm it passes.
-3. **Refactor.** Clean the code without changing behavior. The check still passes.
+- The test for each red and green step runs through the command in the assignment. Red means it fails for the reason the task describes.
+- The review stage that skill leaves refactoring to is the `review` step below. The subagent does not invoke a review skill.
+- The ADRs to respect are the ones quoted in the assignment.
 
-Name the test file in the assignment when the plan or a later task names one for that story. A later task that only adds that test file extends the tests still missing and runs them. It does not duplicate tests already added. A scaffold task with nothing to assert skips the red step and says so in its return.
+Name the test file in the assignment when the plan or a later task names one for that story. A later task that only adds that test file extends the tests still missing and runs them. It does not duplicate tests already added. A task that only adds tests for behavior already built, and a scaffold task with nothing to assert, skip the red step and say so in the return.
 
 The subagent reads and edits the code at the paths the assignment names, and follows the structure of that code. It does not open `spec.md`, `plan.md`, feature documents, or ADRs. It does not take work from other lines in `tasks.md`. It marks only that task `[x]` after the check passes. It returns the files changed, the command, and the result.
 
@@ -73,7 +73,7 @@ A positive result is **Approve** or **Approve with comments**. **Request changes
 
 ## Adjust
 
-When the verdict is **Request changes**, launch one new subagent per blocking finding, in the order the review listed them. The prompt is that finding — file, line, subject, why, and the direction when the review gave one — the same red-green-refactor cycle, and the command. Leave out the plan, the spec, and the other findings. Do not resume the reviewer or any earlier implementer.
+When the verdict is **Request changes**, launch one new subagent per blocking finding, in the order the review listed them. The prompt is that finding — file, line, subject, why, and the direction when the review gave one — the same instruction to follow the `tdd` skill, with that finding as the task scope and seam, and the command. Leave out the plan, the spec, and the other findings. Do not resume the reviewer or any earlier implementer.
 
 Then launch a new review subagent the same way. Repeat until the verdict is positive.
 
