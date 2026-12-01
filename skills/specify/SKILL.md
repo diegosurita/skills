@@ -33,21 +33,30 @@ Where that file differs from this one, follow that file.
 
 When you cannot tell whether a caller-visible outcome changes, ask before writing `tasks.md`.
 
+## History
+
+`.docs/specs/` is the history of changes to the project. Never edit, rename, or delete an existing directory or file under it. Every confirmed plan becomes a new `.docs/specs/NNNN-<feature-name>/` directory, even when an earlier directory has the same feature name.
+
+Outside `.docs/specs/`, specify may change existing files only in two ways:
+
+- Edit an existing feature document under `.docs/feature/`.
+- Change only the Status of an ADR that a new ADR supersedes. `references/adr.md` describes that.
+
 ## Paths
 
 `<feature-name>` is the plan title in kebab-case.
 
 `next-doc.sh` is the file beside this `SKILL.md`. Run it from the project root, the directory that contains `.docs`. `.docs/specs/`, `.docs/feature/`, and `.docs/ADR/` do not share a counter. Do not copy a number from another of those directories.
 
+For the specs directory, pass `--new`. It skips name matching and always prints the next numbered path:
+
 ```bash
-sh "<directory-of-this-SKILL.md>/next-doc.sh" --root .docs/specs --kind dir -- "<feature-name>"
+sh "<directory-of-this-SKILL.md>/next-doc.sh" --root .docs/specs --kind dir --new -- "<feature-name>"
 ```
 
 Read the exit code before using stdout.
 
 - Exit `0`: that single printed path is the directory to create. Create a missing parent. The number in the path is the next number.
-- Exit `3`: one existing match.
-- Exit `4`: more than one match. The printed lines are the matches.
 - Exit `1`: report the error and ask. Do not guess a path.
 - Exit `2`: report the error and stop. Do not guess a path.
 
@@ -55,9 +64,7 @@ Use the printed path as it is.
 
 Run that command before writing a feature document, an ADR, or any file under `.docs/specs/`.
 
-Exit `0`: create that directory. Exit `3` or `4`: tell the user those paths, say specify wrote and edited nothing, and stop. Do not offer to update those files.
-
-A feature file uses `--root .docs/feature --kind file --suffix .md` and the feature slug. An ADR uses `--root .docs/ADR --kind file --suffix .md` and the decision slug.
+A feature file uses `--root .docs/feature --kind file --suffix .md` and the feature slug. An ADR uses `--root .docs/ADR --kind file --suffix .md` and the decision slug. Neither passes `--new`.
 
 ```
 .docs/specs/NNNN-<feature-name>/
@@ -161,5 +168,6 @@ Edit the artifacts until all of these hold:
 - A decision snippet stays in that decision.
 - `plan.md` matches the repository's structure, and the tasks use those paths.
 - Any question that would change the spec, the approach, or the task list is answered.
+- No existing directory or file under `.docs/specs/` changed.
 
 Stop after the artifacts. Implement, migrate, or commit only when the user asks.

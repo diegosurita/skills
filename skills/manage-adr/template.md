@@ -4,6 +4,10 @@
 
 [Proposed | Accepted | Rejected | Deprecated | Superseded by .docs/ADR/NNNN-<other-decision>.md]
 
+## Supersedes
+
+- [.docs/ADR/NNNN-<older-decision>.md]
+
 ## Context
 
 ### [Sub-decision]
