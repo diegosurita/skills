@@ -4,6 +4,7 @@ description: >-
   Write an isolated feature as a Markdown document under .docs/feature/. Use
   when specifying a feature, adding or changing scenarios, or when the user
   asks for a feature document.
+disable-model-invocation: true
 ---
 
 # Feature documents

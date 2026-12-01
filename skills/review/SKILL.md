@@ -4,6 +4,7 @@ description: >-
   Review implemented code for correctness, design, security, and tests.
   Use when reviewing a change, a diff, a branch, or a pull request, or when
   the user asks for a code review.
+disable-model-invocation: true
 ---
 
 # Review

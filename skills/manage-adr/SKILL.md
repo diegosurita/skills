@@ -4,6 +4,7 @@ description: >-
   Record an architecture decision as a Markdown ADR under .docs/ADR/ using
   Michael Nygard's template. Use when making or documenting an architecture
   decision, or when the user asks for an ADR.
+disable-model-invocation: true
 ---
 
 # Architecture decision records
