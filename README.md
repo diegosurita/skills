@@ -22,7 +22,7 @@ Install them for every project on this machine:
 npx skills add diegosurita/skills --skill '*' -g
 ```
 
-The CLI installs only the skills named on the command. When a skill tells the agent to follow another skill, install that skill too, or install the whole repository.
+The CLI installs only the skills named on the command. When a skill depends on another skill, install that skill too, or install the whole repository.
 
 - `specify` also needs `feature-document` and `manage-adr`
 - `implement` also needs `review`

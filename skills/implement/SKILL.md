@@ -65,15 +65,11 @@ The subagent reads and edits the code at the paths the assignment names, and fol
 
 Start the next task only after that return. If the check failed, launch a new subagent for the same task with that same assignment plus the failure. Do not add the plan. Do not resume the subagent that failed.
 
-Print the task status after each of those returns.
-
 ## Review
 
 After the last task, launch a new subagent. Do not resume an implementation subagent. The prompt tells it to follow the `review` skill and read its `SKILL.md`, and names the resolved spec directory. It does not edit code. It returns the verdict, the findings, and the tests.
 
 A positive result is **Approve** or **Approve with comments**. **Request changes** is not positive. Non-blocking notes do not start another implementation.
-
-Print the task status after the review subagent returns.
 
 ## Adjust
 
@@ -82,14 +78,6 @@ When the verdict is **Request changes**, launch one new subagent per blocking fi
 Then launch a new review subagent the same way. Repeat until the verdict is positive.
 
 If a new review returns a blocking finding that the previous adjustment already claimed to fix, stop and report that finding to the user.
-
-Print the task status after each adjustment subagent and after each review subagent.
-
-## Task status
-
-After every subagent returns, re-read `tasks.md` and print every task in file order. This includes each task subagent, a retry after a failed check, the review subagent, and each adjustment subagent. The subagent does not receive the rest of the task list. Do not write this print back into `tasks.md`.
-
-Print two columns, Task and Status. Task is the id and the text, with the checkbox omitted. Status is `done` when the checkbox is `[x]`. Status is `failed` when this return is a task attempt whose check did not pass. Status is `pending` for every other open task. A review return and an adjustment return never set `failed`.
 
 ## Report
 

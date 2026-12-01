@@ -8,7 +8,7 @@ Judge a diff, branch, or pull request against code health. One part checks behav
 
 ## How to use
 
-Ask the agent to review a change, a diff, a branch, or a pull request. It reviews behavior and defects, then returns a verdict: Approve, Approve with comments, or Request changes.
+Invoke `/review` for a change, a diff, a branch, or a pull request. It reviews behavior and defects, then returns a verdict: Approve, Approve with comments, or Request changes.
 
 ## Install
 

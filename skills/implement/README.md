@@ -8,7 +8,7 @@ Run each unchecked task in `.docs/specs/NNNN-<feature-name>/tasks.md` with test-
 
 ## How to use
 
-Ask the agent to implement a spec. Name the kebab slug or the full directory name. The agent does not commit unless you ask.
+Invoke `/implement` and name the kebab slug or the full directory name. The agent does not commit unless you ask.
 
 ## Install
 
