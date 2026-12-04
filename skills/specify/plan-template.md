@@ -1,6 +1,6 @@
 # [Feature name]
 
-**Spec**: `.docs/specs/NNNN-<feature-name>/spec.md`
+**Spec**: `.docs/specs/<feature-name>/spec.md`
 
 ## Summary
 

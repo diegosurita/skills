@@ -1,12 +1,12 @@
 ---
-name: feature-document
+name: feature
 description: >-
-  Write an isolated feature as a Markdown document under .docs/feature/. Use
-  when the user asks for a feature document or to add or change its scenarios.
+  Write an isolated feature as a Markdown file under .docs/feature/. Use
+  when the user asks for a feature or to add or change its scenarios.
 disable-model-invocation: true
 ---
 
-# Feature documents
+# Features
 
 Use this skill only when the user asks for it.
 

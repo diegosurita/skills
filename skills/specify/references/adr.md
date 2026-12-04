@@ -2,7 +2,7 @@
 
 Use this when the plan records a decision that is hard to reverse. Run `next-doc.sh` for `.docs/ADR` and the decision slug, as `SKILL.md` describes. The heading inside the file has no number.
 
-- Exit `0`: create that file. Copy `template.md` from the `manage-adr` skill into it and replace every placeholder.
+- Exit `0`: create that file. Copy `template.md` from the `adr` skill into it and replace every placeholder.
 - Exit `3`: do not create a second file for that slug. Link the printed path from `plan.md`.
 - Exit `4`: stop and ask which file to use.
 - Exit `1`: report the error and ask. Do not guess a path.

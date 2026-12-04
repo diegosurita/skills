@@ -1,5 +1,5 @@
 ---
-name: manage-adr
+name: adr
 description: >-
   Record an architecture decision as a Markdown ADR under .docs/ADR/ using
   Michael Nygard's template. Use when making or documenting an architecture

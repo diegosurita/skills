@@ -1,14 +1,12 @@
 #!/bin/sh
 # Resolve the next numbered path, or existing slug matches, under a doc directory.
-# Copies of this file live in specify, feature-document, and manage-adr. Keep them identical.
-# --new skips slug matching and always prints the next numbered path.
+# Copies of this file live in specify, feature, and adr. Keep them identical.
 if [ "$1" = "--" ]; then
   shift
 fi
 root=
 kind=
 suffix=
-new=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --root)
@@ -22,10 +20,6 @@ while [ $# -gt 0 ]; do
     --suffix)
       suffix=$2
       shift 2
-      ;;
-    --new)
-      new=1
-      shift
       ;;
     --)
       shift
@@ -107,7 +101,6 @@ if [ -n "$list" ]; then
         max=$value
       fi
     fi
-    [ "$new" -eq 0 ] || continue
     stem=$base
     if [ -n "$suffix" ]; then
       stem=${base%"$suffix"}

@@ -1,8 +1,8 @@
 # [Feature name]
 
-**Spec**: `.docs/specs/NNNN-<feature-name>/spec.md`
+**Spec**: `.docs/specs/<feature-name>/spec.md`
 
-**Plan**: `.docs/specs/NNNN-<feature-name>/plan.md`
+**Plan**: `.docs/specs/<feature-name>/plan.md`
 
 `- [ ] T001 [P] [US1] Action in an exact path, and the check that proves it.`
 

@@ -35,49 +35,44 @@ When you cannot tell whether a caller-visible outcome changes, ask before writin
 
 ## History
 
-`.docs/specs/` is the history of changes to the project. Never edit, rename, or delete an existing directory or file under it. Every confirmed plan becomes a new `.docs/specs/NNNN-<feature-name>/` directory, even when an earlier directory has the same feature name.
+`.docs/specs/` is the history of changes to the project. Never edit, rename, reuse, or delete an existing directory or file under it. Every confirmed plan becomes a new `.docs/specs/<feature-name>/` directory. When that directory exists, stop and ask the user for another kebab-case name.
 
 Outside `.docs/specs/`, specify may change existing files only in two ways:
 
-- Edit an existing feature document under `.docs/feature/`.
+- Edit an existing feature under `.docs/feature/`.
 - Change only the Status of an ADR that a new ADR supersedes. `references/adr.md` describes that.
 
 ## Paths
 
 `<feature-name>` is the plan title in kebab-case.
 
-`next-doc.sh` is the file beside this `SKILL.md`. Run it from the project root, the directory that contains `.docs`. `.docs/specs/`, `.docs/feature/`, and `.docs/ADR/` do not share a counter. Do not copy a number from another of those directories.
+`next-doc.sh` is the file beside this `SKILL.md`. Run it from the project root, the directory that contains `.docs`. `.docs/feature/` and `.docs/ADR/` do not share a counter. Do not copy a number from the other directory.
 
-For the specs directory, pass `--new`. It skips name matching and always prints the next numbered path:
+For the specs directory, check that it does not exist yet:
 
 ```bash
-sh "<directory-of-this-SKILL.md>/next-doc.sh" --root .docs/specs --kind dir --new -- "<feature-name>"
+[ ! -e ".docs/specs/<feature-name>" ]
 ```
 
-Read the exit code before using stdout.
+- Exit `0`: the directory is free. Create it, and a missing `.docs/specs/` parent.
+- Exit `1`: the directory exists. Stop and ask the user for another kebab-case name. Do not add a suffix, and do not reuse the directory.
 
-- Exit `0`: that single printed path is the directory to create. Create a missing parent. The number in the path is the next number.
-- Exit `1`: report the error and ask. Do not guess a path.
-- Exit `2`: report the error and stop. Do not guess a path.
+Run that check before writing a feature, an ADR, or any file under `.docs/specs/`.
 
-Use the printed path as it is.
-
-Run that command before writing a feature document, an ADR, or any file under `.docs/specs/`.
-
-A feature file uses `--root .docs/feature --kind file --suffix .md` and the feature slug. An ADR uses `--root .docs/ADR --kind file --suffix .md` and the decision slug. Neither passes `--new`.
+A feature file uses `--root .docs/feature --kind file --suffix .md` and the feature slug. An ADR uses `--root .docs/ADR --kind file --suffix .md` and the decision slug.
 
 ```
-.docs/specs/NNNN-<feature-name>/
+.docs/specs/<feature-name>/
   spec.md
   plan.md
   tasks.md
 ```
 
-`NNNN-<feature-name>` is the directory the script prints. Example: `.docs/specs/0001-register-user/`.
+Example: `.docs/specs/register-user/`.
 
 Write in this order:
 
-1. The feature document, when the plan changes an outcome for a user or caller.
+1. The feature, when the plan changes an outcome for a user or caller.
 2. An ADR, when the plan records a decision that is hard to reverse.
 3. `spec.md`
 4. `plan.md`
@@ -85,11 +80,11 @@ Write in this order:
 
 Copy the template named below and replace every placeholder. Drop a conditional section the plan leaves empty.
 
-## Feature document
+## Feature
 
 When the plan changes an outcome for a user or caller, run `next-doc.sh` for `.docs/feature` and the feature slug. The heading inside the file has no number.
 
-- Exit `0`: create that file. Copy `template.md` from the `feature-document` skill into it and replace every placeholder.
+- Exit `0`: create that file. Copy `template.md` from the `feature` skill into it and replace every placeholder.
 - Exit `3`: edit that file and keep its filename, including a legacy unnumbered name. Do not renumber it.
 - Exit `4`: stop and ask which file to use.
 - Exit `1`: report the error and ask. Do not guess a path.
@@ -105,7 +100,7 @@ The file is Markdown. Each scenario's steps are Gherkin inside a fenced code blo
 - Use `Scenario` for one case. Use `Scenario Outline` and `Examples` when the same behavior repeats with different data.
 - Steps are `Given`, `When`, and `Then`, continued with `And` or `But`. One `When` per scenario.
 
-`spec.md` cites that file by scenario name. Leave the scenario text in the feature document.
+`spec.md` cites that file by scenario name. Leave the scenario text in the feature.
 
 Do not add a second file for the same feature, and do not put another feature's scenarios in this file.
 
@@ -115,35 +110,35 @@ Read `references/adr.md` beside this `SKILL.md` when the plan records a decision
 
 ## spec.md
 
-Copy `spec-template.md` from this skill to `.docs/specs/NNNN-<feature-name>/spec.md`.
+Copy `spec-template.md` from this skill to `.docs/specs/<feature-name>/spec.md`.
 
 This file is the behavior contract:
 
 - Problem appears only when the plan stated the pain without module paths, class names, or framework detail. Otherwise omit it. Do not invent a problem, and do not ask solely to fill that section.
 - Solution, scope, and out of scope come from the plan. Solution is the user-visible outcome, or what callers still observe.
-- Each user story has a priority, why that priority, and how to test the story on its own. The story names the feature-document scenarios that prove it.
+- Each user story has a priority, why that priority, and how to test the story on its own. The story names the scenarios in its feature that prove it.
 - Each functional requirement takes the next id, starting at `FR-001`, states one behavior with MUST, and points at the story and scenarios that test it. Omit requirements when the spec has no stories.
 - Key entities are domain concepts and relationships. Include them only when the plan has data.
 - Success criteria are measurable outcomes the plan already stated.
 - Assumptions are ones the plan already stated.
 
-Keep frameworks, libraries, module paths, and transport details out of this file and out of the feature document.
+Keep frameworks, libraries, module paths, and transport details out of this file and out of the feature.
 
 ## plan.md
 
-Copy `plan-template.md` from this skill to `.docs/specs/NNNN-<feature-name>/plan.md`.
+Copy `plan-template.md` from this skill to `.docs/specs/<feature-name>/plan.md`.
 
 Read the repository before filling technical context and structure. Record the language, storage, tests, and environment this change uses, and the paths and boundaries that repository already uses.
 
 Record the approach the plan decided. Link `spec.md` instead of restating its solution. Name the areas this change touches. A departure from a rule the project already has needs the reason and the simpler alternative the plan rejected. Each decision records the choice, why, and the rejected alternative, and links an ADR when one exists.
 
-A decision may include one short snippet only when the confirmed plan already contains it and prose cannot state a state machine, schema, or type shape as precisely. Note that it came from the plan, and trim it to the decision. Do not copy that snippet into `spec.md`, the feature document, or another section of `plan.md`.
+A decision may include one short snippet only when the confirmed plan already contains it and prose cannot state a state machine, schema, or type shape as precisely. Note that it came from the plan, and trim it to the decision. Do not copy that snippet into `spec.md`, the feature, or another section of `plan.md`.
 
 Use the data model, interface contract, migration, and risks sections only for what the plan decided. An open question belongs here only when it leaves the spec, the approach, and the task list unchanged. Ask the user when an answer would change any of those.
 
 ## tasks.md
 
-Copy `tasks-template.md` from this skill to `.docs/specs/NNNN-<feature-name>/tasks.md`.
+Copy `tasks-template.md` from this skill to `.docs/specs/<feature-name>/tasks.md`.
 
 Each task is a checkbox:
 
@@ -162,9 +157,9 @@ Each task is a checkbox:
 
 Edit the artifacts until all of these hold:
 
-- Every story has at least one scenario in a feature document, and every functional requirement points at a story. A story task traces to a story. A structural task traces to the decision or to foundational work the plan named.
+- Every story has at least one scenario in a feature, and every functional requirement points at a story. A story task traces to a story. A structural task traces to the decision or to foundational work the plan named.
 - Every task adds no scope the spec lacks.
-- The feature document and `spec.md` stay free of implementation detail.
+- The feature and `spec.md` stay free of implementation detail.
 - A decision snippet stays in that decision.
 - `plan.md` matches the repository's structure, and the tasks use those paths.
 - Any question that would change the spec, the approach, or the task list is answered.

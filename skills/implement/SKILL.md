@@ -2,9 +2,9 @@
 name: implement
 description: >-
   Implement a named spec one task at a time with test-driven development,
-  then review until the verdict is positive. Use only when the user asks to
-  implement a spec, execute tasks.md, or build the change in a
-  .docs/specs/ directory.
+  then review until the verdict is positive, then summarize the change.
+  Use only when the user asks to implement a spec, execute tasks.md, or
+  build the change in a .docs/specs/ directory.
 disable-model-invocation: true
 ---
 
@@ -12,7 +12,7 @@ disable-model-invocation: true
 
 Use this skill only when the user asks for it.
 
-Orchestrate the implementation. Do not implement a task and do not review the diff. Each task, each fix, and each review runs in a new subagent. Do not resume a subagent, and do not reuse an agent id.
+Orchestrate the implementation. Do not implement a task and do not review the diff. Each task, each fix, and each review runs in a new subagent. Do not resume a subagent, and do not reuse an agent id. After a positive verdict, write the summary yourself.
 
 ## Spec name
 
@@ -28,7 +28,6 @@ Read the exit code before using stdout.
 
 - Exit `0`: that single printed path is the spec directory for every later read and for the review prompt.
 - Exit `1` or `2`: report the error and stop.
-- Exit `3`: ask which printed path to use, then use only that path.
 
 ## Read the artifacts
 
@@ -37,7 +36,7 @@ Read these before the first task. `<spec-dir>` is the resolved spec directory:
 - `<spec-dir>/spec.md`
 - `<spec-dir>/plan.md`
 - `<spec-dir>/tasks.md`
-- Every feature document cited by `spec.md`
+- Every feature cited by `spec.md`
 - Every ADR linked from `plan.md`
 
 Take unchecked tasks from `tasks.md` from top to bottom. Skip tasks already marked `[x]`. A `[P]` marker does not run tasks in parallel.
@@ -61,7 +60,7 @@ The assignment tells the subagent to implement only that task, to follow the `td
 
 Name the test file in the assignment when the plan or a later task names one for that story. A later task that only adds that test file extends the tests still missing and runs them. It does not duplicate tests already added. A task that only adds tests for behavior already built, and a scaffold task with nothing to assert, skip the red step and say so in the return.
 
-The subagent reads and edits the code at the paths the assignment names, and follows the structure of that code. It does not open `spec.md`, `plan.md`, feature documents, or ADRs. It does not take work from other lines in `tasks.md`. It marks only that task `[x]` after the check passes. It returns the files changed, the command, and the result.
+The subagent reads and edits the code at the paths the assignment names, and follows the structure of that code. It does not open `spec.md`, `plan.md`, features, or ADRs. It does not take work from other lines in `tasks.md`. It marks only that task `[x]` after the check passes. It returns the files changed, the command, and the result.
 
 Start the next task only after that return. If the check failed, launch a new subagent for the same task with that same assignment plus the failure. Do not add the plan. Do not resume the subagent that failed.
 
@@ -79,6 +78,10 @@ Then launch a new review subagent the same way. Repeat until the verdict is posi
 
 If a new review returns a blocking finding that the previous adjustment already claimed to fix, stop and report that finding to the user.
 
+## Summary
+
+On a positive verdict, follow the `summary` skill. Read its `SKILL.md` yourself and do not launch a subagent. Give it the resolved spec directory, the test commands and results from the task returns and the final review, and the final verdict and non-blocking findings. Do not summarize after the early stop in Adjust.
+
 ## Report
 
-Report the verdict, the tasks completed, and the tests run. Do not commit unless the user asks.
+On a positive verdict, the report is the summary. On the early stop, report the repeated finding, the tasks completed, and the tests run. Do not commit unless the user asks.

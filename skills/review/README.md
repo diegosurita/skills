@@ -4,7 +4,7 @@ Review a change for correctness, design, security, and tests.
 
 ## Purpose
 
-Judge a diff, branch, or pull request against code health. One part checks behavior against the feature document, spec, or change description. The other checks defects: design, security, performance, and compatibility. The review does not edit code unless you ask.
+Judge a diff, branch, or pull request against code health. One part checks behavior against the feature, spec, or change description. The other checks defects: design, security, performance, and compatibility. The review does not edit code unless you ask.
 
 ## How to use
 

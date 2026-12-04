@@ -43,7 +43,7 @@ If the ref does not resolve, or that diff is empty, say so and stop. A clean wor
 
 Read the change description before the code. For a pull request, read the body and the existing review comments too.
 
-When the prompt names a spec directory, read it. Otherwise read the feature document or spec that belongs to the change. Feature documents live under `.docs/feature/`. Specs live under `.docs/specs/`. When none belongs to the change, say so and review against the change description. Do not ask for a spec. Do not invent requirements the documents never stated.
+When the prompt names a spec directory, read it. Otherwise read the feature or spec that belongs to the change. Features live under `.docs/feature/`. Specs live under `.docs/specs/`. When none belongs to the change, say so and review against the change description. Do not ask for a spec. Do not invent requirements the documents never stated.
 
 When the user names a focus, lead with it, and still report blocking defects outside it.
 
@@ -61,9 +61,9 @@ Look for omissions. Do not nit every line.
 
 ### Behavior
 
-Claimed behavior from the spec, feature document, or change description, including empty input, missing records, and failure paths. Docs, feature documents, and specs that no longer match the change. Tests ship with the change. A test that only drives a mock, or only asserts that nothing threw, does not prove the behavior.
+Claimed behavior from the spec, feature, or change description, including empty input, missing records, and failure paths. Docs, features, and specs that no longer match the change. Tests ship with the change. A test that only drives a mock, or only asserts that nothing threw, does not prove the behavior.
 
-Quote the spec or feature-document line when the finding comes from one. A fault in the spec or plan is a `question` or `note`, not an `issue` on the code.
+Quote the spec or feature line when the finding comes from one. A fault in the spec or plan is a `question` or `note`, not an `issue` on the code.
 
 ### Defects
 

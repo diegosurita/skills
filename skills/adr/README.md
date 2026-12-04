@@ -1,4 +1,4 @@
-# manage-adr
+# adr
 
 Record an architecture decision as a Markdown ADR under `.docs/ADR/` using Michael Nygard's template.
 
@@ -8,10 +8,10 @@ Use this skill for a decision that is hard to reverse or that sets a boundary fo
 
 ## How to use
 
-Invoke `/manage-adr` to record an architecture decision. The agent copies `template.md` to `.docs/ADR/NNNN-<decision-name>.md` and fills in the title, Status, Context, Decision, and Consequences.
+Invoke `/adr` to record an architecture decision. The agent copies `template.md` to `.docs/ADR/NNNN-<decision-name>.md` and fills in the title, Status, Context, Decision, and Consequences.
 
 ## Install
 
 ```bash
-npx skills add diegosurita/skills --skill manage-adr
+npx skills add diegosurita/skills --skill adr
 ```
