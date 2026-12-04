@@ -16,4 +16,5 @@ Then [outcome with <placeholder>]
 ```
 ### Examples:
   | placeholder |
-  | value       |
+  | :---: |
+  | value |
