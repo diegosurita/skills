@@ -4,14 +4,11 @@ description: >-
   Review implemented code for correctness, design, security, and tests.
   Use when reviewing a change, a diff, a branch, or a pull request, or when
   the user asks for a code review.
-disable-model-invocation: true
 ---
 
 # Review
 
-Use this skill only when the user asks for it.
-
-Review the change. Do not edit code unless the user asks to apply the findings.
+Review the change. Do not edit code, not even if the user asks to do so.
 
 ## Bar
 
@@ -47,7 +44,7 @@ When the prompt names a spec directory, read it. Otherwise read the feature or s
 
 When the user names a focus, lead with it, and still report blocking defects outside it.
 
-Pass the coding-standards documents the project already points to. Include `AGENTS.md` when it exists, and any standards file the user names. Do not search the whole tree. When the project documents no coding standard, say so in the Defects prompt. That part then uses this skill's bar only.
+Pass the coding-standards documents the project already points to. Include any standards file the user names. Do not search the whole tree. When the project documents no coding standard, say so in the Defects prompt. That part then uses this skill's bar only.
 
 ## Two parts
 
