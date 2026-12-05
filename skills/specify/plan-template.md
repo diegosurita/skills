@@ -1,21 +1,18 @@
 # [Feature name]
 
-**Spec**: `.docs/specs/<feature-name>/spec.md`
-
 ## Summary
 
-[The approach the plan decided.]
+[The approach.]
 
-## Technical context
+## Commands
 
-[Only what this change uses, from the repository: language, storage, tests, and local environment.]
+- **Test**: [Command.]
+- **End-to-end**: [Command.]
+- **Migration**: [Command.]
 
-## Structure
+## Boundaries
 
-- **Areas**: [Paths or components this change touches.]
-- **Boundaries**: [How this change respects rules the project already has, or none.]
-
-[Omit the list below when the change follows every project rule.]
+[How this change respects the project's rules, or none.]
 
 - **Departure**: [Rule]
   - **Why needed**: [Reason]
@@ -23,38 +20,24 @@
 
 ## Decisions
 
-### [Short noun phrase stating the decision]
+### [Decision]
 
-[We will …]
+We will [choice].
 
-**Why**: [Reason from the plan.]
+**Why**: [Reason.]
 
-**Rejected**: [Alternative the plan rejected.]
+**Rejected**: [Alternative.]
 
-**ADR**: [`.docs/ADR/NNNN-<decision-name>.md`, or none.]
-
-[Omit a snippet unless the plan already contains one that states a state machine, schema, or type shape more precisely than prose. When you include it, note that it came from the plan and trim it to this decision. Leave it out of every other section.]
+**ADR**: [`.docs/adr/<file>.md`, or none.]
 
 ## Data model
 
-[Omit this section when the plan has no persistence change. Otherwise record the records, fields, and relationships the plan decided.]
+[Records, fields, and relationships.]
 
 ## Interface contract
 
-[Omit this section when the plan has no external interface change. Otherwise record the operations, results, and error behavior the plan decided.]
+[Operations, results, and error behavior.]
 
 ## Migration
 
-[Omit this section when the plan has no migration. Otherwise record the deploy and rollback steps the plan decided.]
-
-## Risks
-
-[Omit this section when the plan names none.]
-
-- **[Risk]** — [Mitigation the plan decided.]
-
-## Open questions
-
-[Omit this section when none. Include only an unknown that leaves the spec, the approach, and the task list unchanged.]
-
-- [Deferrable unknown.]
+[Deploy and rollback steps.]

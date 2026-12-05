@@ -1,9 +1,8 @@
 ---
 name: adr
 description: >-
-  Record an architecture decision as a Markdown ADR under .docs/adr/ using
-  Michael Nygard's template. Use when making or documenting an architecture
-  decision, or when the user asks for an ADR.
+  Record an architecture decision as a Markdown ADR under .docs/adr/.
+  Use when making, changing or documenting an architecture decision, or when the user asks for an ADR.
 ---
 
 # Architecture decision records
@@ -29,7 +28,7 @@ Read the exit code before using stdout.
 Use the printed path as it is.
 
 - The title is a short noun phrase stating the decision (`Use PostgreSQL as the system of record`).
-- Status is one of: Proposed or Superseded by `.docs/adr/NNNN-<other-decision>.md`. Status is one value for the whole record. When a new ADR file is created, status should be `Proposed`.
+- Status is one of: Proposed, Accepted or Superseded by `.docs/adr/NNNN-<other-decision>.md`. Status is one value for the whole record. When a new ADR file is created, status should be `Proposed`.
 - Supersedes lists the path of each ADR this record replaces. Drop the section when it replaces none.
 - Context states the forces in neutral and simple prose.
 - Decision is active voice (`We will …`).
@@ -41,5 +40,7 @@ Do not rewrite an accepted decision in place. Supersede it with a new ADR and a 
 
 - The new ADR lists the old path under Supersedes.
 - The old ADR's Status becomes `Superseded by` the new numbered path.
+
+- The ADR status should be changed to `Accepted` after the implementation related to it is done.
 
 That Status line is the only change to the old ADR. Leave its filename, title, Context, Decision, and Consequences as they are.

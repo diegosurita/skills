@@ -38,7 +38,7 @@ Read these before the first task. `<spec-dir>` is the resolved spec directory:
 - Every feature cited by `spec.md`
 - Every ADR linked from `plan.md`
 
-Take unchecked tasks from `tasks.md` from top to bottom. Skip tasks already marked `[x]`. A `[P]` marker does not run tasks in parallel.
+Take unchecked tasks from `tasks.md` from top to bottom. Skip tasks already marked `[x]`.
 
 ## One subagent per task
 
@@ -49,7 +49,7 @@ For each unchecked task, launch a new subagent as confirmed by the user and wait
 A subagent does not inherit this conversation, so the prompt is the whole assignment. Include only what that task needs:
 
 - The task id and its text, including the paths it may change.
-- The check, and the command that runs it. That command is the project's test command, the end-to-end command when the check is an end-to-end flow, or the migration command when the task is a migration. Name it in the prompt. If the project documents no command, ask before inventing one.
+- The check, and the command that runs it. Take it from the Commands section of `plan.md`: the test command, the end-to-end command when the check is an end-to-end flow, or the migration command when the task is a migration. Without that section, use the command the project documents. Name it in the prompt. If neither names one, ask before inventing one.
 - The story's independent test and the scenarios it names, quoted, only when the task line does not already state the behavior the check must prove. Include no other story.
 - The interface operation, data-model fields, migration step, boundary, or decision this task implements, quoted from `plan.md`, only when the task would be wrong without it. Leave out the rest of the plan, and any ADR that does not constrain this task.
 
