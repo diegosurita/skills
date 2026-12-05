@@ -3,32 +3,23 @@ name: feature
 description: >-
   Write an isolated feature as a Markdown file under .docs/feature/. Use
   when the user asks for a feature or to add or change its scenarios.
-disable-model-invocation: true
 ---
 
 # Features
 
-Use this skill only when the user asks for it.
-
 Write one file per feature. The file is a reference for agents. It holds every scenario the feature must satisfy.
 
-`<feature-name>` is kebab-case. The heading inside the file has no number. `.docs/feature/` and `.docs/ADR/` do not share a counter. Do not copy a number from `.docs/ADR/`.
+`<feature-name>` is kebab-case. The heading inside the file has no number.
 
-`next-doc.sh` is the file beside this `SKILL.md`. Run it from the project root, the directory that contains `.docs`. Change only the last argument.
+When creating a new feature file, follow the steps bellow.
+
+1. Copy the template using the feature name defined.
 
 ```bash
-sh "<directory-of-this-SKILL.md>/next-doc.sh" --root .docs/feature --kind file --suffix .md -- "<feature-name>"
+mv "<directory-of-this-SKILL.md>/template.md" ".docs/feature/<feature-name>.md"
 ```
 
-Read the exit code before using stdout.
-
-- Exit `0`: that single printed path is the file to create. Create a missing `.docs/feature/` and copy `template.md` from this skill into that path. Replace every placeholder.
-- Exit `3`: one match. Edit that file and keep its filename, including a legacy unnumbered name. Do not renumber it, and do not add a second file.
-- Exit `4`: more than one match. Stop and ask which file to use.
-- Exit `1`: report the error and ask. Do not guess a path.
-- Exit `2`: report the error and stop. Do not guess a path.
-
-Use the printed path as it is.
+2. Then replace the sections from the copied feature markdown file.
 
 The file is Markdown. Each scenario's steps are Gherkin inside a fenced code block.
 
