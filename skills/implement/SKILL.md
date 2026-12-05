@@ -1,8 +1,7 @@
 ---
 name: implement
 description: >-
-  Implement a named spec one task at a time with test-driven development,
-  then review until the verdict is positive, then summarize the change.
+  Implement a named spec.
   Use only when the user asks to implement a spec, execute tasks.md, or
   build the change in a .docs/specs/ directory.
 disable-model-invocation: true
@@ -43,7 +42,9 @@ Take unchecked tasks from `tasks.md` from top to bottom. Skip tasks already mark
 
 ## One subagent per task
 
-For each unchecked task, launch a new `generalPurpose` subagent and wait until it finishes. Do not set `resume`.
+Before start, always ask the user if the subagents will be launched using the current model or if the user wants to name the models used by implementation and review tasks.
+
+For each unchecked task, launch a new subagent as confirmed by the user and wait until it finishes. Do not set `resume`.
 
 A subagent does not inherit this conversation, so the prompt is the whole assignment. Include only what that task needs:
 
@@ -58,7 +59,7 @@ The assignment tells the subagent to implement only that task, to follow the `td
 - The review stage that skill leaves refactoring to is the `review` step below. The subagent does not invoke a review skill.
 - The ADRs to respect are the ones quoted in the assignment.
 
-Name the test file in the assignment when the plan or a later task names one for that story. A later task that only adds that test file extends the tests still missing and runs them. It does not duplicate tests already added. A task that only adds tests for behavior already built, and a scaffold task with nothing to assert, skip the red step and say so in the return.
+Name the test file in the assignment when the plan or a later task names one for that story. A later task that only adds that test file extends the tests still missing and runs them. It does not duplicate tests already added. A task that only adds tests for behavior already built, and a scaffold task with nothing to assert, skip the tdd step and say so in the return.
 
 The subagent reads and edits the code at the paths the assignment names, and follows the structure of that code. It does not open `spec.md`, `plan.md`, features, or ADRs. It does not take work from other lines in `tasks.md`. It marks only that task `[x]` after the check passes. It returns the files changed, the command, and the result.
 
