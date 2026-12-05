@@ -1,29 +1,26 @@
 ---
 name: adr
 description: >-
-  Record an architecture decision as a Markdown ADR under .docs/ADR/ using
+  Record an architecture decision as a Markdown ADR under .docs/adr/ using
   Michael Nygard's template. Use when making or documenting an architecture
   decision, or when the user asks for an ADR.
-disable-model-invocation: true
 ---
 
 # Architecture decision records
 
-Use this skill only when the user asks for it.
+Write an ADR for a decision that is hard to reverse or that sets a boundary for later work: stack, module split, persistence, or a cross-module contract. Skip small implementation choices, bug fixes, trivially reversible changes and already obvious from existing code.
 
-Write an ADR for a decision that is hard to reverse or that sets a boundary for later work: stack, module split, persistence, or a cross-module contract. Skip small implementation choices.
+`<decision-name>` is kebab-case. The heading inside the file has no number.
 
-`<decision-name>` is kebab-case. The heading inside the file has no number. `.docs/ADR/` and `.docs/feature/` do not share a counter. Do not copy a number from `.docs/feature/`.
-
-`next-doc.sh` is the file beside this `SKILL.md`. Run it from the project root, the directory that contains `.docs`. Change only the last argument.
+Run `next-doc.sh` from the project root, the directory that contains `.docs`. Change only the last argument.
 
 ```bash
-sh "<directory-of-this-SKILL.md>/next-doc.sh" --root .docs/ADR --kind file --suffix .md -- "<decision-name>"
+sh "<directory-of-this-SKILL.md>/next-doc.sh" --root .docs/adr --kind file --suffix .md -- "<decision-name>"
 ```
 
 Read the exit code before using stdout.
 
-- Exit `0`: that single printed path is the file to create. Create a missing `.docs/ADR/` and copy `template.md` from this skill into that path. Replace every placeholder.
+- Exit `0`: that single printed path is the file to create. Create a missing `.docs/adr/` and copy `template.md` from this skill into that path. Replace every placeholder.
 - Exit `3`: one match. Do not create a second file for that slug.
 - Exit `4`: more than one match. Stop and ask which file to use.
 - Exit `1`: report the error and ask. Do not guess a path.
@@ -32,9 +29,9 @@ Read the exit code before using stdout.
 Use the printed path as it is.
 
 - The title is a short noun phrase stating the decision (`Use PostgreSQL as the system of record`).
-- Status is one of: Proposed, Accepted, Rejected, Deprecated, Superseded by `.docs/ADR/NNNN-<other-decision>.md`. Status is one value for the whole record.
+- Status is one of: Proposed or Superseded by `.docs/adr/NNNN-<other-decision>.md`. Status is one value for the whole record. When a new ADR file is created, status should be `Proposed`.
 - Supersedes lists the path of each ADR this record replaces. Drop the section when it replaces none.
-- Context states the forces in neutral prose.
+- Context states the forces in neutral and simple prose.
 - Decision is active voice (`We will …`).
 - Consequences include what becomes easier and what becomes harder.
 

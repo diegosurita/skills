@@ -2,11 +2,11 @@
 
 ## Status
 
-[Proposed | Accepted | Rejected | Deprecated | Superseded by .docs/ADR/NNNN-<other-decision>.md]
+[Proposed | Superseded by .docs/adr/NNNN-<other-decision>.md]
 
 ## Supersedes
 
-- [.docs/ADR/NNNN-<older-decision>.md]
+- [.docs/adr/NNNN-<older-decision>.md]
 
 ## Context
 
