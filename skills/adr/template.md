@@ -2,11 +2,15 @@
 
 ## Status
 
-[Proposed | Superseded by .docs/adr/NNNN-<other-decision>.md]
+[Proposed | Accepted | Superseded by .docs/adr/NNNN-<other-decision>.md]
 
 ## Supersedes
 
 - [.docs/adr/NNNN-<older-decision>.md]
+
+## Related
+
+- [.docs/bdr/NNNN-<paired-decision>.md]
 
 ## Context
 

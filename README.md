@@ -33,6 +33,6 @@ I use the **user-invoked** skills in the following order: `/specify` -> `/implem
 
 ### Agent-Invoked
 - `adr`: Record an architecture decision as a Markdown ADR under `.docs/adr/` folder.
-- `feature`: Write one Markdown file per individual feature under `.docs/feature/` folder.
+- `bdr`: Record a business decision as a Markdown BDR under `.docs/bdr/` folder.
 - `summary`: Summarize the current change for the user: what changed and why, the tests, and the review outcome.
 - `tdd`: A test-driven development skill used in the implementation process.

@@ -4,6 +4,10 @@
 
 [The outcome users or callers observe, and what this change includes.]
 
+## Business decisions
+
+- [`.docs/bdr/<file>.md`]
+
 ## Out of scope
 
 - [Exclusion.]
@@ -16,7 +20,26 @@
 
 **Independent test**: [How to test this story alone.]
 
-**Scenarios**: [`.docs/feature/<entity>/<verb>-<object>.md`: scenario names. One line per feature file.]
+**Scenarios**:
+
+```gherkin
+Scenario: [Outcome in a short clause]
+  Given [context for this scenario]
+  When [the single action]
+  Then [observable outcome]
+```
+
+```gherkin
+Scenario Outline: [Repeated behavior]
+  Given [context with <placeholder>]
+  When [action with <placeholder>]
+  Then [outcome with <placeholder>]
+
+  Examples:
+    | placeholder |
+    | :---: |
+    | value |
+```
 
 ## Success criteria
 

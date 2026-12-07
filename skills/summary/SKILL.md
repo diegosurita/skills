@@ -23,7 +23,7 @@ If that diff is empty, say so and stop. A clean working tree with commits that a
 
 ## Intent
 
-When the prompt names a spec directory, read `spec.md` for the Solution and the stories, `tasks.md` for the task ids, and the features `spec.md` cites.
+When the prompt names a spec directory, read `spec.md` for the Solution and the stories, `tasks.md` for the task ids, and the BDRs `spec.md` cites.
 
 Otherwise use only the commit messages. Do not search for a spec and do not ask for one. Leave out task and story ids.
 
@@ -38,4 +38,5 @@ Write the summary in chat. Do not write a file under `.docs/`. Do not paste the 
 - Overview: a short paragraph on what the change does and why. With a spec, tie it to the Solution.
 - Changes: group by area. For each, give the paths, what changed and why, and the task and story ids when a spec exists.
 - Tests: each command and its result.
+- Records accepted: the BDR and ADR paths `implement` set to `Accepted`. Omit when it gives none.
 - Review: the verdict, and each open non-blocking finding as `label: path:line — subject`.

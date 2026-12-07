@@ -1,6 +1,6 @@
 #!/bin/sh
 # Resolve the next numbered path, or existing slug matches, under a doc directory.
-# Copies of this file live in specify, feature, and adr. Keep them identical.
+# Shared by the adr and bdr skills.
 if [ "$1" = "--" ]; then
   shift
 fi
