@@ -21,3 +21,18 @@ From the project that installed them, update with:
 ```bash
 npx skills update
 ```
+
+## How to use
+
+There are two types of skills in this repository, **user-invoked** and **agent-invoked**.
+I use the **user-invoked** skills in the following order: `/specify` -> `/implement`.
+
+### User-Invoked
+- `specify`: Create spec-driven development artifacts after a plan session with a frontier model.
+- `implement`: Implemen the spec artifacts generate, after a review.
+
+### Agent-Invoked
+- `adr`: Record an architecture decision as a Markdown ADR under `.docs/adr/` folder.
+- `feature`: Write one Markdown file per individual feature under `.docs/feature/` folder.
+- `summary`: Summarize the current change for the user: what changed and why, the tests, and the review outcome.
+- `tdd`: A test-driven development skill used in the implementation process.

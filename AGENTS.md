@@ -2,7 +2,7 @@
 
 ## Where skills live
 
-Create every skill under `skills/<skill-name>/`. Do not put skills at the repository root or in `.cursor/skills/`. The skills CLI discovers each skill from `skills/<skill-name>/`.
+Create every skill under `skills/<skill-name>/`. Do not put skills at the repository root or in any IDE specify folder. The skills CLI discovers each skill from `skills/<skill-name>/`.
 
 ```text
 skills/<skill-name>/
