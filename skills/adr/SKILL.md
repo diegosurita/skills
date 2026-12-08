@@ -13,10 +13,10 @@ A decision a domain expert or product owner could make, one that would still hol
 
 `<decision-name>` is kebab-case. The heading inside the file has no number.
 
-Run the shared `next-doc.sh` script from the project root, the directory that contains `.docs`. Change only the last argument.
+`next-doc.sh` is the file beside this `SKILL.md`. Run it from the project root, the directory that contains `.docs`. Change only the last argument. Do not look for another copy under the project.
 
 ```bash
-sh "<project-root>/.tools/next-doc.sh" --root .docs/adr --kind file --suffix .md -- "<decision-name>"
+sh "<directory-of-this-SKILL.md>/next-doc.sh" --root .docs/adr --kind file --suffix .md -- "<decision-name>"
 ```
 
 Read the exit code before using stdout.
@@ -39,7 +39,7 @@ Use the printed path as it is.
 
 When the record contains more than one choice, give each choice the same `###` heading under Context, Decision, and Consequences, in the same order. A heading is a short noun phrase for a choice the record already makes. Under that heading, put only the forces, the decision, and the consequences that belong to that choice. A record with one choice stays prose in those three sections.
 
-Do not rewrite an accepted decision in place. Supersede it with a new ADR and a new slug, and run `.tools/next-doc.sh` for that slug. The two records reference each other:
+Do not rewrite an accepted decision in place. Supersede it with a new ADR and a new slug, and run `next-doc.sh` for that slug. The two records reference each other:
 
 - The new ADR lists the old path under Supersedes.
 - The old ADR's Status becomes `Superseded by` the new numbered path.

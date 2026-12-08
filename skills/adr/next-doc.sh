@@ -1,6 +1,5 @@
 #!/bin/sh
 # Resolve the next numbered path, or existing slug matches, under a doc directory.
-# Shared by the adr and bdr skills.
 if [ "$1" = "--" ]; then
   shift
 fi
