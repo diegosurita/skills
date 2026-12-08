@@ -7,7 +7,7 @@ description: >-
 
 # Architecture decision records
 
-Write an ADR for a decision that is hard to reverse or that sets a boundary for later work: stack, module split, persistence, or a cross-module contract. Skip small implementation choices, bug fixes, trivially reversible changes and already obvious from existing code.
+Write an ADR for a decision that is hard to reverse or that sets a boundary for later work: stack, module split, persistence, or a cross-module contract. Skip small implementation choices, bug fixes, trivially reversible changes and already obvious from existing code. It should not have implementation details, since it can be easily stale.
 
 A decision a domain expert or product owner could make, one that would still hold on another stack, is a business decision. Record it with skill `bdr`, not here. A decision with both sides is split into one ADR and one BDR.
 
