@@ -13,6 +13,8 @@ Use this skill only when the user asks for it.
 
 Write the artifacts for a change that already has a confirmed plan. Stop when the artifacts are consistent. Implementation is a separate request.
 
+Read file `<project-root>/.docs/GLOSSARY.md` if exists. That file define the ubiquitous language that must be used in spec artifacts.
+
 If the session has no plan, say so, ask the user the goal of the change and stop.
 
 ## Source of scope
