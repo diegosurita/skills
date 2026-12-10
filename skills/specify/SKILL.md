@@ -36,7 +36,7 @@ When you cannot tell whether a caller-visible outcome changes, ask before writin
 
 Never edit, rename, reuse, or delete an existing directory or file under `.docs/specs`. Every confirmed plan becomes a new `.docs/specs/<feature-name>/` directory. When that directory exists, stop and ask the user for another kebab-case name.
 
-Outside `.docs/specs/`, specify may create new BDRs and ADRs, and may change an existing file in one way only: the Status of a BDR or ADR that a new record of the same kind supersedes. Skills `bdr` and `adr` describe that.
+Outside `.docs/specs/`, specify may create new ADRs, and may change an existing file in one way only: the Status of an ADR that a new ADR supersedes. Skill `adr` describes that.
 
 ## Paths
 
@@ -51,38 +51,37 @@ For the specs directory, check that it does not exist yet:
 - Exit `0`: the directory is free. Create it with command `mkdir -p .docs/specs/<feature-name>`, run from the project root directory.
 - Exit `1`: the directory exists. Stop and ask the user for another kebab-case name. Do not add a suffix, and do not reuse the directory.
 
-Run that check before writing a BDR, an ADR, or any file under `.docs/specs/`.
+Run that check before writing an ADR or any file under `.docs/specs/`.
 
 Example: `.docs/specs/register-user/`.
 
 Write in this order:
 
-1. A BDR, when the plan records a business decision that meets the threshold in skill `bdr`.
-2. An ADR, when the plan records a decision that is hard to reverse.
-3. `spec.md`
-4. `plan.md`
-5. `tasks.md`
+1. An ADR, when the plan records a decision that is hard to reverse.
+2. `spec.md`
+3. `plan.md`
+4. `tasks.md`
 
 Copy the template named below and replace every placeholder.
 
 Omit each of these when the plan has nothing for it:
 
-- `spec.md`: Business decisions, Out of scope, User stories, Success criteria, Assumptions.
+- `spec.md`: Out of scope, User stories, Success criteria, Assumptions.
 - `plan.md`: Departure, Data model, Interface contract, Migration.
 - `tasks.md`: any heading with no tasks.
 
 Every other section is mandatory. When the plan or the repository cannot fill one, ask before writing `tasks.md`.
 
-## Business and architecture decisions
+## Architecture decisions
 
-Before planning, list `.docs/bdr/` and `.docs/adr/`. Read in full every record whose Status is not Superseded, Proposed included. Do not filter by relevance. A missing folder has no records.
+Before planning, list `.docs/adr/`. Read in full every record whose Status is not Superseded, Proposed included. Do not filter by relevance. A missing folder has no records.
 
 The records are context, not scope. The confirmed plan stays the only source of scope.
 
 - When the plan explicitly decides to change a record, write a new superseding record and change only the old record's Status.
 - When the plan contradicts a record and does not say so, stop and ask the user before writing anything.
 
-To write a BDR or an ADR, read skill `bdr` or `adr` for how.
+To write an ADR, read skill `adr` for how.
 
 ## spec.md
 
@@ -91,7 +90,6 @@ Copy `spec-template.md` from this skill to `.docs/specs/<feature-name>/spec.md`.
 This file is the behavior contract:
 
 - Solution is the user-visible outcome, or what callers still observe, and what the change includes.
-- Business decisions lists the path of each BDR the change creates or is constrained by, one per line. It does not list every BDR.
 - Each user story has a priority, a plain-language journey, how to test the story on its own, and its acceptance scenarios.
 - Out of scope, success criteria, and assumptions are only ones the plan already stated. Success criteria are measurable outcomes.
 
@@ -143,8 +141,8 @@ Edit the artifacts until all of these hold:
 - Every story has at least one scenario under it. A story task traces to a story. Any other task traces to a decision or to setup or cross-cutting work the plan named.
 - When no outcome changes, Solution states what stays true and no scenarios are written.
 - Every task adds no scope the spec lacks.
-- `spec.md` and every BDR written stay free of implementation detail.
-- Nothing written contradicts a non-Superseded BDR or ADR. Every BDR the change creates or is constrained by is listed in `spec.md`.
+- `spec.md` stays free of implementation detail.
+- Nothing written contradicts a non-Superseded ADR.
 - A decision snippet stays in that decision.
 - `plan.md` matches the repository's structure, and the tasks use those paths.
 - Any question that would change the spec, the approach, or the task list is answered.

@@ -8,10 +8,6 @@
 
 - [.docs/adr/NNNN-<older-decision>.md]
 
-## Related
-
-- [.docs/bdr/NNNN-<paired-decision>.md]
-
 ## Context
 
 ### [Sub-decision]

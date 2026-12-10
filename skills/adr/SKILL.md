@@ -7,9 +7,7 @@ description: >-
 
 # Architecture decision records
 
-Write an ADR for a decision that is hard to reverse or that sets a boundary for later work: stack, module split, persistence, or a cross-module contract. Skip small implementation choices, bug fixes, trivially reversible changes and already obvious from existing code. It should not have implementation details, since it can be easily stale.
-
-A decision a domain expert or product owner could make, one that would still hold on another stack, is a business decision. Record it with skill `bdr`, not here. A decision with both sides is split into one ADR and one BDR.
+Write an ADR for a decision that is a choice that affects the structure, non-functional requirements, dependencies, or long-term maintainability of a system, and would be costly or risky to reverse. Skip it for small implementation choices, bug fixes, trivially reversible changes and already obvious from existing code. It should not have implementation details, since it can easily become stale.
 
 `<decision-name>` is kebab-case. The heading inside the file has no number.
 
@@ -32,7 +30,6 @@ Use the printed path as it is.
 - The title is a short noun phrase stating the decision (`Use PostgreSQL as the system of record`).
 - Status is one of: Proposed, Accepted or Superseded by `.docs/adr/NNNN-<other-decision>.md`. Status is one value for the whole record. When a new ADR file is created, status should be `Proposed`.
 - Supersedes lists the path of each ADR this record replaces. Drop the section when it replaces none.
-- Related lists the paired BDR for a decision split with `bdr`. Write it only when the record is created. A pairing made later is recorded by the newer record pointing back. Drop the section when there is none.
 - Context states the forces in neutral and simple prose.
 - Decision is active voice (`We will …`).
 - Consequences include what becomes easier and what becomes harder.
@@ -46,4 +43,4 @@ Do not rewrite an accepted decision in place. Supersede it with a new ADR and a 
 
 - The ADR status should be changed to `Accepted` after the implementation related to it is done.
 
-That Status line is the only change to the old ADR. Leave its filename, title, Related, Context, Decision, and Consequences as they are.
+That Status line is the only change to the old ADR. Leave its filename, title, Context, Decision, and Consequences as they are.

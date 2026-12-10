@@ -40,7 +40,7 @@ If the ref does not resolve, or that diff is empty, say so and stop. A clean wor
 
 Read the change description before the code. For a pull request, read the body and the existing review comments too.
 
-When the prompt names a spec directory, read `spec.md` and the BDRs it cites. Otherwise read the spec and the BDRs that belong to the change. Specs live under `.docs/specs/`. BDRs live under `.docs/bdr/`. When none belongs to the change, say so and review against the change description. Do not ask for a spec. Do not invent requirements the documents never stated.
+When the prompt names a spec directory, read its `spec.md`. Otherwise read the spec that belongs to the change. Specs live under `.docs/specs/`. When none belongs to the change, say so and review against the change description. Do not ask for a spec. Do not invent requirements the documents never stated.
 
 When the user names a focus, lead with it, and still report blocking defects outside it.
 
@@ -58,9 +58,9 @@ Look for omissions. Do not nit every line.
 
 ### Behavior
 
-Claimed behavior from the spec, the BDRs, or the change description, including empty input, missing records, and failure paths. A change that contradicts a non-Superseded BDR is an `issue (blocking)`. Docs, BDRs, and specs that no longer match the change. Tests ship with the change. A test that only drives a mock, or only asserts that nothing threw, does not prove the behavior.
+Claimed behavior from the spec or the change description, including empty input, missing records, and failure paths. Docs and specs that no longer match the change. Tests ship with the change. A test that only drives a mock, or only asserts that nothing threw, does not prove the behavior.
 
-Quote the spec or BDR line when the finding comes from one. A fault in the spec or plan is a `question` or `note`, not an `issue` on the code.
+Quote the spec line when the finding comes from it. A fault in the spec or plan is a `question` or `note`, not an `issue` on the code.
 
 ### Defects
 

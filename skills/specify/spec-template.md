@@ -4,10 +4,6 @@
 
 [The outcome users or callers observe, and what this change includes.]
 
-## Business decisions
-
-- [`.docs/bdr/<file>.md`]
-
 ## Out of scope
 
 - [Exclusion.]
