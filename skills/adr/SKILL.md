@@ -33,6 +33,7 @@ Use the printed path as it is.
 - Context states the forces in neutral and simple prose.
 - Decision is active voice (`We will …`).
 - Consequences include what becomes easier and what becomes harder.
+- Do not let the context of other accepted ADR influence the scope of the current ADR. Keep it focused specifically in the context it is documenting.
 
 When the record contains more than one choice, give each choice the same `###` heading under Context, Decision, and Consequences, in the same order. A heading is a short noun phrase for a choice the record already makes. Under that heading, put only the forces, the decision, and the consequences that belong to that choice. A record with one choice stays prose in those three sections.
 
