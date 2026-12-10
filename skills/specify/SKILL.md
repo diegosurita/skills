@@ -13,8 +13,6 @@ Use this skill only when the user asks for it.
 
 Write the artifacts for a change that already has a confirmed plan. Stop when the artifacts are consistent. Implementation is a separate request.
 
-Read file `<project-root>/.docs/GLOSSARY.md` if exists. That file define the ubiquitous language that must be used in spec artifacts.
-
 If the session has no plan, say so, ask the user the goal of the change and stop.
 
 ## Source of scope
@@ -83,6 +81,47 @@ The records are context, not scope. The confirmed plan stays the only source of 
 
 To write an ADR, read skill `adr` for how.
 
+## Glossary
+
+Before writing any artifact, check whether the project has a glossary. Run from the project root:
+
+```bash
+[ -f ".docs/GLOSSARY.md" ]
+```
+
+- Exit `0`: read `.docs/GLOSSARY.md` in full. It is the project's ubiquitous language.
+- Exit `1`: the project has no glossary. Skip the rest of this section.
+
+The glossary is context, not scope. The confirmed plan stays the only source of scope.
+
+Use the glossary's terms in every artifact: ADRs, `spec.md`, `plan.md`, and `tasks.md`. That includes titles, user stories, scenarios, decisions, and task lines.
+
+- Use a defined term exactly as the glossary spells it. Do not swap in a synonym, an abbreviation, or another language's word for it.
+- Name variables, fields, records, operations, and errors in the data model, the interface contract, and tasks after the glossary terms they represent, adapted only to the project's naming case (for example `camelCase` or `snake_case`).
+- Keep each term's meaning as the glossary defines it. Do not use a term for a different concept.
+
+When the plan uses a word for a concept the glossary names differently, or needs a domain concept the glossary lacks, stop and ask the user before writing. Do not edit `.docs/GLOSSARY.md`.
+
+## Style guide
+
+Before writing `plan.md`, check whether the project has a style guide. Run from the project root:
+
+```bash
+[ -f ".docs/STYLEGUIDE.md" ]
+```
+
+- Exit `0`: read `.docs/STYLEGUIDE.md` in full. Its instructions are rules the project already has.
+- Exit `1`: the project has no style guide. Skip the rest of this section.
+
+The style guide is context, not scope. The confirmed plan stays the only source of scope.
+
+Apply its instructions to the implementation artifacts, `plan.md` and `tasks.md`: the approach, boundaries, decisions, data model, interface contract, migration, file paths, and the work each task describes. Keep it out of `spec.md`.
+
+- When the plan explicitly departs from a style guide instruction, record it under Boundaries as a Departure, with the reason and the simpler alternative rejected.
+- When the plan contradicts a style guide instruction and does not say so, stop and ask the user before writing `plan.md`.
+
+Do not edit `.docs/STYLEGUIDE.md`.
+
 ## spec.md
 
 Copy `spec-template.md` from this skill to `.docs/specs/<feature-name>/spec.md`.
@@ -143,6 +182,8 @@ Edit the artifacts until all of these hold:
 - Every task adds no scope the spec lacks.
 - `spec.md` stays free of implementation detail.
 - Nothing written contradicts a non-Superseded ADR.
+- When `.docs/GLOSSARY.md` exists, every domain term and every name in the artifacts uses its terms and meanings.
+- When `.docs/STYLEGUIDE.md` exists, `plan.md` and `tasks.md` follow its instructions, and every departure from one is recorded under Boundaries.
 - A decision snippet stays in that decision.
 - `plan.md` matches the repository's structure, and the tasks use those paths.
 - Any question that would change the spec, the approach, or the task list is answered.
